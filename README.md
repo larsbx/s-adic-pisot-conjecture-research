@@ -49,6 +49,9 @@ Then read:
   a conditional all-depth bound using balanced positive-suffix anchors,
   and the obstruction that bounded gaps in growing prefix returns force
   periodicity. The anchor condition is an additional assumption.
+- [`docs/bridge-sturmian-hamiltonians.md`](docs/bridge-sturmian-hamiltonians.md):
+  a bridge note, not a claim. Sturmian Hamiltonians run an SL2 cocycle over
+  the two-letter directive sequence; nothing is imported from them.
 
 Layout and authority: [`ARCHITECTURE.md`](ARCHITECTURE.md). Working rules and
 the pre-push checks: [`AGENTS.md`](AGENTS.md).

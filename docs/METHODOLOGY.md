@@ -157,6 +157,21 @@ G0 is done in `docs/literature-gate-2026-10-09.md`: hypothesis table, status mat
     Thue–Morse-directed blocks 012 and 021 and BST19's uniform balance bound.
   - T2 is not started.
 
+## December 11 transfer update (G0/G4)
+
+See the [Best–Peres source gate](literature-gate-2026-12-11-best-peres.md)
+and [conditional transfer](best-peres-sadic-transfer-2026-12-11.md).
+At periodic points, BP1 would remove the separate spectral verification
+premise of the BST23 reduction, not the other hypotheses. BP2 supplies
+quantitative stationary mismatch decay and the finite lattice-cycle action
+extends to any directive product. T2 now has a conditional uniform
+block-certificate criterion for decay; deriving source coverage and the block
+matching premise for nonperiodic directives remains open. F3 may prioritize
+certifying admissibility, period-composite Pisot arithmetic and positive range
+instead of requiring another BPA proof, conditional on BP1 acceptance.
+F4 remains an independent Lyapunov problem. F5 gains the exact finite window
+witness and BST19 geometric-coincidence bridge as separate deliverables.
+
 ## 6. Roadmap (2026-10-20)
 
 Open fronts, cheapest first. Each states its deliverable and what blocks it.

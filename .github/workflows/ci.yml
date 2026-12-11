@@ -77,3 +77,30 @@ jobs:
           set -o pipefail
           pixi run mojo run -I . brun_census.mojo 4 9 2000000 200000 2>&1 | tee census-9.log
           grep -Fx 'period 9: words 29120  not-primitive 8400  irreducible:0 312  irreducible:-1 0  pisot:0 168  pisot:-1 0  bpa:terminates 20240  bpa:fails 0  bpa:capped 0  overflow 0  pip 20240  barge-mirror 20240' census-9.log
+
+
+  lean-uniform:
+    name: Lean uniform coincidence proof and axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean
+        run: |
+          set -o pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat proof/lean-toolchain)"
+      - name: Check proof source and replay
+        run: |
+          set -euo pipefail
+          if grep -En '\b(sorry|admit|axiom|unsafe|native_decide|sorryAx|ofReduceBool|trustCompiler)\b' proof/*.lean; then
+            exit 1
+          fi
+          cd proof
+          lean --version
+          lean SAdicUniform.lean | tee /tmp/sadic-lean-receipts.txt
+      - name: Transitive axiom receipts
+        run: python3 tools/check_lean_receipts.py /tmp/sadic-lean-receipts.txt

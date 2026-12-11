@@ -63,10 +63,10 @@ current = ["kernel"]
 # The claim register is the claim-state plane; Lean and TLA+ join it at G7.
 [[plane]]
 id = "proof"
-target = "CLAIMS.md"
+target = "proof"
 authority = "claim_state"
 required = true
-current = ["CLAIMS.md"]
+current = ["proof", "CLAIMS.md"]
 
 [[plane]]
 id = "reference"
@@ -108,6 +108,12 @@ acceptance_authority = true
 name = "Python"
 authority = "supporting"
 roles = ["reference", "oracle", "audit", "generation"]
+acceptance_authority = false
+
+[[language]]
+name = "Lean"
+authority = "supporting"
+roles = ["proof"]
 acceptance_authority = false
 
 [migration]

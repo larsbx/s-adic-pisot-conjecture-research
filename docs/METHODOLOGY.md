@@ -173,6 +173,18 @@ The [AR block certificate](ar-block-uniform-coincidence-2026-12-11.md) supplies 
 F4 remains an independent Lyapunov problem. F5 gains the exact finite window
 witness and BST19 geometric-coincidence bridge as separate deliverables.
 
+### General S-adic continuation (G4/G7)
+
+The [variable-window theorem and obstruction](general-sadic-coincidence-2026-12-11.md)
+give a general finite offset-domain reduction with tail-dependent balance and
+length ratio, an exact product of rational mass-retention factors for certified
+blocks, and a conditional finite uniform graph when matching-window gaps
+are bounded. Arbitrarily long constant runs in a recurrent 1-balanced
+Sturmian directive rule out universal fixed raw-step depth even at d=2.
+The first Lean proof plane covers the literal run obstruction, finite
+Parikh witness alignment and variable/constant mass products; full literal
+cell/source coverage, geometric coincidence and general convergence remain.
+
 ## 6. Roadmap (2026-10-20)
 
 Open fronts, cheapest first. Each states its deliverable and what blocks it.

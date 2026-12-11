@@ -13,7 +13,7 @@ authority -> mathematical/domain concern -> implementation language
 |---|---|---|
 | policy | `ESTATE.toml`, `claim_governance.toml`, `vendored.toml` | governance |
 | kernel | `kernel/` (Mojo include root, pixi workspace) | canonical executable |
-| proof | `CLAIMS.md` | claim state |
+| proof | `CLAIMS.md`, `proof/` | claim state and Lean mathematical verification |
 | reference | `reference/sadic_reference/` (exact Python oracle) | non-authoritative |
 | conformance | `tests/` (pytest) | evidence |
 | tooling | `tools/` | repository tooling |

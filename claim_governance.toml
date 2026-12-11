@@ -529,3 +529,48 @@ aliases = ["Binary right AR exact swap defect"]
 path = "CLAIMS.md"
 anchor = "| Binary right AR exact swap defect |"
 window_lines = 0
+
+[[claim]]
+name = "AR4ProjectedConeCertificate"
+status = "finite-domain"
+aliases = ["AR4 projected cone certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 projected cone certificate |"
+window_lines = 0
+
+[[claim]]
+name = "AR4UniformTailBalance"
+status = "proved"
+aliases = ["AR4 uniform tail balance"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 uniform tail balance |"
+window_lines = 0
+
+[[claim]]
+name = "DualCubeGeometricBridge"
+status = "conditional"
+aliases = ["Dual cube geometric bridge"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Dual cube geometric bridge |"
+window_lines = 0
+
+[[claim]]
+name = "AR4DualCubeCertificate"
+status = "finite-domain"
+aliases = ["AR4 dual cube certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 dual cube certificate |"
+window_lines = 0
+
+[[claim]]
+name = "AR4GeometricCoincidence"
+status = "proved"
+aliases = ["AR4 geometric coincidence"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 geometric coincidence |"
+window_lines = 0

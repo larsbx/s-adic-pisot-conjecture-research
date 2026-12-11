@@ -9,6 +9,9 @@ EXPECTED = {
     "SAdic.parikh_append", "SAdic.dot_add", "SAdic.witness_aligned",
     "SAdic.constant_run_no_match", "SAdic.binary_common_tail",
     "SAdic.binary_defect_two", "SAdic.binary_directive_defect",
+    "SAdicDual.half_open_exists", "SAdicDual.locate_of_prefix",
+    "SAdicDual.unique_ordinal", "SAdicDual.locate_total",
+    "SAdicDual.ancestor_in_slab", "SAdicDual.cube_radius_numerator",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reference"))
 
+from sadic_reference.ar4_dual import balance_certificate as ar4_balance, capture_certificate as ar4_capture  # noqa: E402
 from sadic_reference.ar_block_coincidence import certificate, length_ratio, offset_candidates  # noqa: E402
 from sadic_reference.periodic import brun_full_classes, brun_unordered, is_pip, periodic_verdict, periodic_words  # noqa: E402
 from sadic_reference.overlap import morphic_balance_bound, positive_suffix_ratio, return_overlap_bound, window_overlap_bound  # noqa: E402
@@ -76,7 +77,10 @@ def polynomial_lines(f) -> list[str]:
 
 def battery() -> list[str]:
     ratio = length_ratio()
-    out = [f"ar-block|ratio||{ratio.numerator}/{ratio.denominator}", f"ar-block|offsets||{len(offset_candidates())}"]
+    t,d,o,p = ar4_balance()
+    f,g = ar4_capture()
+    out = [f"ar4-dual|balance||{t.numerator}/{t.denominator},{d.numerator}/{d.denominator},{o},{p}", f"ar4-dual|capture||{f},{g}"]
+    out += [f"ar-block|ratio||{ratio.numerator}/{ratio.denominator}", f"ar-block|offsets||{len(offset_candidates())}"]
     for depth in (11, 12):
         for row in certificate(depth):
             word = "".join(map(str,row.word))

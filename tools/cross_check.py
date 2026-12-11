@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reference"))
 
+from sadic_reference.ar_block_coincidence import certificate, length_ratio, offset_candidates  # noqa: E402
 from sadic_reference.periodic import brun_full_classes, brun_unordered, is_pip, periodic_verdict, periodic_words  # noqa: E402
 from sadic_reference.overlap import morphic_balance_bound, positive_suffix_ratio, return_overlap_bound, window_overlap_bound  # noqa: E402
 from sadic_reference.spectrum import Inconclusive, charpoly, disc_zero_count, irreducibility_verdict, pisot_verdict, primitivity_exponent  # noqa: E402
@@ -74,7 +75,13 @@ def polynomial_lines(f) -> list[str]:
 
 
 def battery() -> list[str]:
-    out = [f"balance|morphic-{d}-{c}-{j}||{morphic_balance_bound(d, c, j)}"
+    ratio = length_ratio()
+    out = [f"ar-block|ratio||{ratio.numerator}/{ratio.denominator}", f"ar-block|offsets||{len(offset_candidates())}"]
+    for depth in (11, 12):
+        for row in certificate(depth):
+            word = "".join(map(str,row.word))
+            out.append(f"ar-block|window-{depth}|{word}|{row.candidates},{row.failures},{row.top_sum},{row.bottom_sum}")
+    out += [f"balance|morphic-{d}-{c}-{j}||{morphic_balance_bound(d, c, j)}"
            for d in range(1, 5) for c in range(4) for j in range(1, 5)]
     out.append(f"anchor-ar3|window||{window_overlap_bound(prefix_matrix(arnoux_rauzy(3), (0, 1, 2)), 3, 2, 9)}")
     # Lemma P: compare the complete properizing images, not only incidence

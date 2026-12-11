@@ -2,6 +2,7 @@
 the Python oracle. One line per fact, `shift|kind|word|value`, words as
 digit strings; any disagreement fails closed."""
 
+from sadic.ar_block_coincidence import certificate, length_ratio, offset_candidates
 from sadic.balance import image_balance
 from sadic.cocycle import cross_ratio_bound, first_positive_prefix, is_positive, positive_blocks, prefix_matrix
 from sadic.directive import DirectiveShift, arnoux_rauzy, brun3, selmer4, words_of_length
@@ -110,6 +111,12 @@ def emit_periodic(shift: DirectiveShift) raises:
 
 
 def main() raises:
+    var ar_ratio = length_ratio()
+    print("ar-block|ratio||" + String(ar_ratio.num) + "/" + String(ar_ratio.den))
+    print("ar-block|offsets||" + String(len(offset_candidates())))
+    for depth in [11,12]:
+        for row in certificate(depth):
+            print("ar-block|window-" + String(depth) + "|" + digits(row.word) + "|" + String(row.candidates) + "," + String(row.failures) + "," + String(row.top_sum) + "," + String(row.bottom_sum))
     for d in range(1, 5):
         for c in range(4):
             for j in range(1, 5):

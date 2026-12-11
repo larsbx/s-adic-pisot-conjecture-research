@@ -30,7 +30,7 @@ family by a finite arithmetic test; it is independent of BP1/BP2.
 The proof is the following universal coverage reduction plus the complete
 finite-window census. It does not assert that the normalized bound is
 optimal, that twelve is the least actual matching depth, that every
-infinite balanced-pair object is finite, or that the resulting coincidence
+S-adic balanced-pair object is finite, or that the resulting coincidence
 predicate is the exact BST19 geometric-coincidence hypothesis.
 
 ## 1. Uniform balance and length ratio
@@ -185,7 +185,72 @@ remaining inflation steps. All lengths are positive integers.
 The displayed mismatch bound follows for all N. At N<12 it gives
 the harmless bound one.
 
-## 6. Verification, novelty and boundary
+## 6. Uniform finite balanced-pair graph and productivity
+
+There is an additional all-depth consequence for this block family.
+Use the finite forward automaton that reads 0, then either 1 followed
+by 2 or 2 followed by 1, always returning to the initial block boundary.
+At every automaton state place all ordered swap roots (ab,ba).
+Read it backwards: on a reverse edge labelled alpha_i, inflate both
+words by alpha_i and factor into the actual irreducible balanced blocks
+(the red operation). Retain the lower automaton state with each child.
+Every finite such reverse path extends to an actual infinite directive
+concatenation: its lower state is reachable from the initial state,
+its upper state has an infinite continuation, and the path itself
+supplies the intervening forward labels in reverse order. Thus this
+reverse graph is a complete source presentation for the family, not
+an assumed arbitrary collection of context-free edges.
+
+**Uniform word bound.** Every reachable balanced block has each word
+of length at most 19,114.
+
+To prove it, consider the complete swap images at depth k from upper
+level N. If N-k<12, their entire lengths in letters are at most
+2*2^11=4096. Otherwise partition the equal physical intervals at depth
+k+12 into their positive overlap cells. In level-0 length units each
+cell has length at most max ell^(k+12), which is at most
+
+    2^12 max ell^k <= (7/3) 2^12 min ell^k.
+
+Every such cell contains a common labelled child at depth k by the
+uniform certificate. Its start and end are equal full prefix-Parikh
+cuts in the depth-k words. Hence every point of the interval is within
+H=(7/3) 2^12 min ell^k of a balanced cut (choose a cell containing the
+point in its closure). At the midpoint of two consecutive cuts, each
+cut is at least half their separation away; therefore the separation
+is at most 2H. Every letter at depth k has length >= min ell^k,
+so the symbolic length of every intervening irreducible balanced
+block is <= floor(2*(7/3)*2^12)=19114.
+
+The actual iterated red blocks are exactly the balanced factors of the
+complete swap images: a parent equal-Parikh boundary persists under
+every substitution and reduction within the parent introduces precisely
+the remaining cuts. Induction gives the identification at every depth.
+Thus every reverse graph state has the bound. With finite alphabet,
+finite automaton and bounded word lengths, its full reachable carrier
+is finite. No literal graph of this size has to be enumerated to prove
+its finiteness.
+
+**Uniform productivity.** Take a reachable balanced block and any legal
+reverse extension of length 12 at its automaton state. Realize the combined
+path in an actual infinite directive as above. The nonempty balanced block
+has equal full-Parikh endpoints and occupies the same physical subinterval
+on both tracks. It contains a positive overlap of the covering parents.
+The matching theorem gives a common child within that interval, with
+equal label and equal full prefix-Parikh start after 12 steps.
+The child end also agrees, so their singleton pair is a coincidence
+factor in the actual red decomposition of the inflated block.
+Every legal 12-step reverse directive extension therefore permits a
+coincidence *descendant* of every reachable state. This is existential
+child selection for each directive extension, not a claim that every
+individual child path reaches coincidence.
+
+The statements close the finite-carrier and uniform-productivity
+targets for this particular skew-product presentation. They do not settle
+T2 for arbitrary directive shifts or identify this graph with BST19
+geometric coincidence.
+
+## 7. Verification, novelty and boundary
 
 Canonical: `kernel/sadic/ar_block_coincidence.mojo` and
 `kernel/tests/test_ar_block_coincidence.mojo`. Independent oracle:
@@ -213,7 +278,16 @@ novelty audit.
 Remaining research: derive window coverage and matching for broader
 directive presentations, including the cases without uniform balance or
 length ratio. The geometric-coincidence consumer at BST19's actual
-hypotheses remains separate, as do the all-depth T2 graph finiteness
-question, autonomous phase-family and Laurent annihilator lifts, and
+hypotheses remains separate, as does the all-depth T2 graph finiteness
+question outside the block family, autonomous phase-family and Laurent annihilator lifts, and
 G7 Lean formalization. Neither general S-adic closure nor a Lyapunov
 sign follows.
+
+Initial hosted replay at head `67533321a3e1e4e6a91de37ee97dfc1afcf8d91b`,
+[run 48861473979](https://github.com/larsbx/s-adic-pisot-conjecture-research/actions/runs/48861473979),
+job 150253245187, refused the module before the new finite test executed:
+`Ratio` requires explicit value transfer at assignment and return.
+The replacement head uses ownership transfers only at those two sites
+and adds the written finite-BPA consequence, leaving the finite domain
+and child-witness arithmetic unchanged. Fresh-hosted receipts are
+required for the replacement head.

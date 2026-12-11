@@ -475,3 +475,12 @@ aliases = ["Arnoux Rauzy block uniform mismatch"]
 path = "CLAIMS.md"
 anchor = "| Arnoux Rauzy block uniform mismatch |"
 window_lines = 0
+
+[[claim]]
+name = "ArBlockFiniteUniformBPA"
+status = "proved"
+aliases = ["Arnoux Rauzy block finite uniform BPA"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Arnoux Rauzy block finite uniform BPA |"
+window_lines = 0

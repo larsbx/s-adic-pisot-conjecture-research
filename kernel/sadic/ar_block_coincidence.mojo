@@ -89,10 +89,10 @@ def length_ratio() raises -> Ratio:
             for k in range(3):
                 var r = positive_suffix_ratio(prefix_matrix(shift,w),3)
                 if checked_mul(r.num,best.den) > checked_mul(best.num,r.den):
-                    best = r
+                    best = r^
                 if k < 2:
                     w.append(right[k])
-    return best
+    return best^
 
 
 def _tag_key(x: Int, y: Int, z: Int, label: Int, image: Int) -> Int:

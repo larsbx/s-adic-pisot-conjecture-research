@@ -39,6 +39,8 @@ def main() raises:
     var invalid: List[Int] = [0,0,0,0,0,0,0,0,0,0,0,0]
     with assert_raises():
         _ = window_census(invalid)
+    assert_equal((2*7*4096)//3,19114)
     require_claim("ArBlockUniformWindowCensus")
     require_contract("ArBlockUniformMismatch")
+    require_contract("ArBlockFiniteUniformBPA")
     print("AR block uniform coincidence: all assertions passed")

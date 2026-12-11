@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 kernel/.pixi/
 kernel/build/
+
+proof/*.olean
+proof/*.ilean
+proof/.lake/

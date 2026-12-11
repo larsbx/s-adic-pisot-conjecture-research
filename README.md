@@ -9,6 +9,8 @@ and [`finite-math-kernels`](https://github.com/larsbx/finite-math-kernels).
 
 **December 2026 update:** see the [Best–Peres source gate](docs/literature-gate-2026-12-11-best-peres.md) and [S-adic transfer](docs/best-peres-sadic-transfer-2026-12-11.md). The proposed stationary solution simplifies the periodic-point route conditionally; the nonstationary conjecture remains open. A uniform block-matching certificate gives a new sufficient target for T1/T2. See the [uniform Arnoux–Rauzy block certificate](docs/ar-block-uniform-coincidence-2026-12-11.md) for all concatenations of 012/021, including nonperiodic block selections, with a bounded finite uniform balanced-pair graph.
 
+The [general variable-window transfer and Lean proof plane](docs/general-sadic-coincidence-2026-12-11.md) separate the valid weighted coincidence criterion from the binary Sturmian obstruction to a universal fixed depth.
+
 Start with [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md). It gives the general
 method for attacking a generalization from an existing programme (phases G0–G7
 and their invariant rules), and §5 instantiates it for this repository.

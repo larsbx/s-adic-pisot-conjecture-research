@@ -484,3 +484,48 @@ aliases = ["Arnoux Rauzy block finite uniform BPA"]
 path = "CLAIMS.md"
 anchor = "| Arnoux Rauzy block finite uniform BPA |"
 window_lines = 0
+
+[[claim]]
+name = "GeneralWindowOffsetDomain"
+status = "conditional"
+aliases = ["General window offset domain"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| General window offset domain |"
+window_lines = 0
+
+[[claim]]
+name = "GeneralVariableBlockRetention"
+status = "conditional"
+aliases = ["General variable block retention"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| General variable block retention |"
+window_lines = 0
+
+[[claim]]
+name = "NoUnconditionalUniformDepth"
+status = "proved"
+aliases = ["No unconditional uniform depth"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| No unconditional uniform depth |"
+window_lines = 0
+
+[[claim]]
+name = "GeneralConditionalFiniteBPA"
+status = "conditional"
+aliases = ["General conditional finite BPA"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| General conditional finite BPA |"
+window_lines = 0
+
+[[claim]]
+name = "BinaryRightARExactSwapDefect"
+status = "proved"
+aliases = ["Binary right AR exact swap defect"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Binary right AR exact swap defect |"
+window_lines = 0

@@ -103,7 +103,7 @@ theorem schedule_retention (fs : List Factor) :
       _ = keepProduct fs * (f.den * mid) := by ac_rfl
       _ ≤ keepProduct fs * (f.keep * b) := Nat.mul_le_mul_left _ hfirst
       _ = keepProduct (f :: fs) * b := by
-        simp [keepProduct, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+        simp [keepProduct, Nat.mul_assoc, Nat.mul_comm]
 
 theorem den_replicate (f : Factor) (n : Nat) :
     denProduct (List.replicate n f) = f.den ^ n := by
@@ -228,7 +228,7 @@ theorem tag_second (w : List BitLetter) (p : Nat × Nat) (t : Tag) :
     intro h
     simp only [tagsFrom, List.mem_cons] at h
     rcases h with he | ht
-    · simpa [he]
+    · simp [he]
     · have htail := ih (advance p a) ht
       have hp : p.2 ≤ (advance p a).2 := by
         cases p
@@ -251,7 +251,105 @@ theorem constant_run_no_match (n : Nat) :
   · cases hb
   · have h2 := tag_second (List.replicate n BitLetter.zero) (0,1)
         ((0,0), BitLetter.zero) hb
-    omega
+    simp at h2
+
+/-! Every binary right AR directive, even with unbounded constant runs,
+has exactly the two initial unmatched tags for the swap seeds. -/
+
+def inflateOne : List BitLetter → List BitLetter
+  | [] => []
+  | .zero :: w => .zero :: .one :: inflateOne w
+  | .one :: w => .one :: inflateOne w
+
+def inflateBit : BitLetter → List BitLetter → List BitLetter
+  | .zero, w => inflateZero w
+  | .one, w => inflateOne w
+
+def evalDirective : List BitLetter → List BitLetter → List BitLetter
+  | [], w => w
+  | a :: rest, w => inflateBit a (evalDirective rest w)
+
+theorem nonerasing_length (a : BitLetter) (w : List BitLetter) :
+    w.length ≤ (inflateBit a w).length := by
+  induction w with
+  | nil => cases a <;> simp [inflateBit, inflateZero, inflateOne]
+  | cons b w ih =>
+    cases a <;> cases b <;> simp [inflateBit, inflateZero, inflateOne] at ih ⊢ <;> omega
+
+theorem binary_common_tail (directive : List BitLetter) :
+    ∃ tail : List BitLetter,
+      evalDirective directive [.zero,.one] = .zero :: .one :: tail ∧
+      evalDirective directive [.one,.zero] = .one :: .zero :: tail ∧
+      directive.length ≤ tail.length := by
+  induction directive with
+  | nil => exact ⟨[], rfl, rfl, by simp⟩
+  | cons a rest ih =>
+    rcases ih with ⟨tail,ht,hb,hlen⟩
+    refine ⟨a :: inflateBit a tail, ?_, ?_, ?_⟩
+    · simp only [evalDirective, ht]
+      cases a <;> rfl
+    · simp only [evalDirective, hb]
+      cases a <;> rfl
+    · have hm := nonerasing_length a tail
+      simp only [List.length_cons]
+      omega
+
+def countMissing (v : List Tag) : List Tag → Nat
+  | [] => 0
+  | t :: ts => (if t ∈ v then 0 else 1) + countMissing v ts
+
+theorem countMissing_zero (v ts : List Tag)
+    (h : ∀ t ∈ ts, t ∈ v) : countMissing v ts = 0 := by
+  induction ts with
+  | nil => rfl
+  | cons a ts ih =>
+    have ha : a ∈ v := h a (by simp)
+    have ht : ∀ t ∈ ts, t ∈ v := by
+      intro t ht
+      exact h t (by simp [ht])
+    simp [countMissing, ha, ih ht]
+
+def defect (u v : List BitLetter) : Nat :=
+  countMissing (tagsFrom (0,0) v) (tagsFrom (0,0) u)
+
+theorem binary_defect_two (w : List BitLetter) :
+    defect (.zero :: .one :: w) (.one :: .zero :: w) = 2 := by
+  let bottom := tagsFrom (0,0) (.one :: .zero :: w)
+  have h0 : ((0,0), BitLetter.zero) ∉ bottom := by
+    intro h
+    change ((0,0), BitLetter.zero) ∈ tagsFrom (0,0) (.one :: .zero :: w) at h
+    simp only [tagsFrom, advance, List.mem_cons] at h
+    rcases h with he | he | ht
+    · cases he
+    · cases he
+    · have hh := tag_second w (1,1) ((0,0), BitLetter.zero) ht
+      simp at hh
+  have h1 : ((1,0), BitLetter.one) ∉ bottom := by
+    intro h
+    change ((1,0), BitLetter.one) ∈ tagsFrom (0,0) (.one :: .zero :: w) at h
+    simp only [tagsFrom, advance, List.mem_cons] at h
+    rcases h with he | he | ht
+    · cases he
+    · cases he
+    · have hh := tag_second w (1,1) ((1,0), BitLetter.one) ht
+      simp at hh
+  have ht : countMissing bottom (tagsFrom (1,1) w) = 0 := by
+    apply countMissing_zero
+    intro t h
+    change t ∈ tagsFrom (0,0) (.one :: .zero :: w)
+    change t ∈ (((0,0),BitLetter.one) :: ((0,1),BitLetter.zero) :: tagsFrom (1,1) w)
+    exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ h)
+  change countMissing bottom (((0,0),BitLetter.zero) :: ((1,0),BitLetter.one) :: tagsFrom (1,1) w) = 2
+  simp [countMissing, h0, h1, ht]
+
+theorem binary_directive_defect (directive : List BitLetter) :
+    defect (evalDirective directive [.zero,.one])
+      (evalDirective directive [.one,.zero]) = 2 ∧
+    directive.length + 2 ≤ (evalDirective directive [.zero,.one]).length := by
+  rcases binary_common_tail directive with ⟨tail,ht,hb,hlen⟩
+  rw [ht, hb]
+  exact ⟨binary_defect_two tail, by simp only [List.length_cons]; omega⟩
+
 
 end SAdic
 
@@ -265,3 +363,7 @@ end SAdic
 #print axioms SAdic.dot_add
 #print axioms SAdic.witness_aligned
 #print axioms SAdic.constant_run_no_match
+
+#print axioms SAdic.binary_common_tail
+#print axioms SAdic.binary_defect_two
+#print axioms SAdic.binary_directive_defect

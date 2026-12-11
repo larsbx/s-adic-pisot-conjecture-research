@@ -7,7 +7,8 @@ EXPECTED = {
     "SAdic.cell_retention", "SAdic.partition_retention", "SAdic.valid_of_length",
     "SAdic.schedule_retention", "SAdic.uniform_retention", "SAdic.ar_retention",
     "SAdic.parikh_append", "SAdic.dot_add", "SAdic.witness_aligned",
-    "SAdic.constant_run_no_match",
+    "SAdic.constant_run_no_match", "SAdic.binary_common_tail",
+    "SAdic.binary_defect_two", "SAdic.binary_directive_defect",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

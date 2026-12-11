@@ -520,3 +520,12 @@ aliases = ["General conditional finite BPA"]
 path = "CLAIMS.md"
 anchor = "| General conditional finite BPA |"
 window_lines = 0
+
+[[claim]]
+name = "BinaryRightARExactSwapDefect"
+status = "proved"
+aliases = ["Binary right AR exact swap defect"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Binary right AR exact swap defect |"
+window_lines = 0

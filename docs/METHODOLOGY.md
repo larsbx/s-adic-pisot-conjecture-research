@@ -180,7 +180,7 @@ give a general finite offset-domain reduction with tail-dependent balance and
 length ratio, an exact product of rational mass-retention factors for certified
 blocks, and a conditional finite uniform graph when matching-window gaps
 are bounded. Arbitrarily long constant runs in a recurrent 1-balanced
-Sturmian directive rule out universal fixed raw-step depth even at d=2.
+Sturmian directive rule out universal fixed raw-step depth even at d=2. Independently, all finite binary right-AR directives have exactly two unmatched swap tags and a shared literal suffix, with normalized mismatch at most 2/(N+2).
 The first Lean proof plane covers the literal run obstruction, finite
 Parikh witness alignment and variable/constant mass products; full literal
 cell/source coverage, geometric coincidence and general convergence remain.

@@ -67,6 +67,41 @@ neither the uniform ratio assumption nor the fixed-window premise
 may be dropped. Invoking stationary BP2 for isolated products would
 not prevent such a run.
 
+## 1a. A positive theorem for arbitrary binary right-AR directives
+
+The failure of a uniform local depth does not even prevent uniform
+absolute swap-defect control. For every finite (possibly constant)
+directive word w over 0,1, there is a common suffix T_w with
+
+    Phi_w(01) = 01 T_w,      Phi_w(10) = 10 T_w,
+    |T_w| >= |w|.
+
+Indeed each elementary right-AR map alpha_i takes those two words to
+01 i alpha_i(T_w) and 10 i alpha_i(T_w). Nonerasure gives the length
+bound by induction in the repository's outer-composition order.
+The first two letters of the two tracks have distinct full-position
+tags, but after those letters the prefix Parikh counts are identical
+and the suffix tags coincide. Thus the directed full-tag mismatch
+count equals exactly 2 for every finite word, and its normalized
+value is at most 2/(|w|+2). No recurrence, balance, or bounded gaps
+are needed for this exact word theorem.
+
+This also bounds the literal swap-seed BPA graph in the full binary
+right-AR shift: every reduction has its one noncoincident swap block
+and singleton equal-letter blocks thereafter; swapping track order
+does not change the statement. A noncoincident block has a coincident
+descendant after every single directive step, even though individual
+positive overlap parents can require arbitrarily long depth.
+This distinction between balanced-block productivity and overlap-cell
+productivity is essential.
+
+The Lean endpoints `binary_common_tail`, `binary_defect_two` and
+`binary_directive_defect` check the actual arbitrary finite word
+identities, the exact full-tag mismatch count, and the length bound.
+This is a genuine nonstationary affirmative case independent of the
+stationary Best–Peres theorem and of the abstract mass premise.
+It is not a new spectral theorem for general binary morphisms.
+
 ## 2. General finite window domains
 
 Let A have d>=2 letters, fixed for now. For a nonerasing directive
@@ -207,6 +242,7 @@ checks the following finite mathematical subresults:
 The CI job scans proof sources for admitted or compiler-trusting
 steps, compiles at the pinned toolchain, and requires each transitive
 axiom receipt to be a subset of the ordinary Lean foundations.
+The binary right-AR full-tag defect theorem is also a direct word-level endpoint, not an assumption of matching.
 The written source-level bridge still uses the actual cell partition,
 tail-balance theorem and occurrence-coverage construction. The
 general offset bound, graph/geometry binding and Sturmian language
@@ -224,3 +260,5 @@ recurrence, balance or negative second Lyapunov exponent alone have
 not been shown here to supply these premises. In particular the fixed
 J target itself cannot represent the whole conjecture. A variable
 schedule and genuine geometric criterion are the appropriate route.
+
+Initial proof replay on head `4d915116b41ce564e82cc050ecd1180dbb2a50a4` (run 48864373990, job 150263534966) checked nine of ten endpoints with ordinary foundational axioms; the constant-run no-match proof stopped at a nonsimplified pair projection. The replacement simplifies that projection and adds the independently derived binary common-tail/defect theorem. Fresh exact-head replay of all endpoints is required.

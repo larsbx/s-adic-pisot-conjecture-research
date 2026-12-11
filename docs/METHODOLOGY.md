@@ -169,6 +169,7 @@ block-certificate criterion for decay; deriving source coverage and the block
 matching premise for nonperiodic directives remains open. F3 may prioritize
 certifying admissibility, period-composite Pisot arithmetic and positive range
 instead of requiring another BPA proof, conditional on BP1 acceptance.
+The [AR block certificate](ar-block-uniform-coincidence-2026-12-11.md) supplies uniform 12-step matching for all 012/021 concatenations from complete finite window/offset coverage. It also bounds every reachable balanced block by 19,114 letters in the reverse finite block automaton and gives a coincidence descendant along every 12-step legal extension. Its arithmetic acceptance is the native plus oracle gate; arbitrary directives remain open.
 F4 remains an independent Lyapunov problem. F5 gains the exact finite window
 witness and BST19 geometric-coincidence bridge as separate deliverables.
 

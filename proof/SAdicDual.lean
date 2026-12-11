@@ -64,9 +64,9 @@ theorem locate_total (ws : List Nat) (h : Nat) (hh : h < ws.sum) :
   exact locate_of_prefix pre post child h hlo hhi
 
 /-- The ancestor height after subtracting the actual chosen prefix. -/
-theorem ancestor_in_slab (upper prefix child : Int)
-    (hlo : prefix ≤ upper) (hhi : upper < prefix+child) :
-    0 ≤ upper-prefix ∧ upper-prefix < child := by omega
+theorem ancestor_in_slab (upper prefixHeight child : Int)
+    (hlo : prefixHeight ≤ upper) (hhi : upper < prefixHeight+child) :
+    0 ≤ upper-prefixHeight ∧ upper-prefixHeight < child := by omega
 
 /-- Cross-multiplied coordinate bound once the projected and longitudinal
 bounds have been proved; no division or numerical eigenvector is used. -/

@@ -430,3 +430,30 @@ aliases = ["Selmer four bounded remainder words"]
 path = "CLAIMS.md"
 anchor = "| Selmer four bounded remainder words |"
 window_lines = 0
+
+[[claim]]
+name = "BestPeresPeriodicPointTransfer"
+status = "conditional"
+aliases = ["Best Peres periodic point transfer"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Best Peres periodic point transfer |"
+window_lines = 0
+
+[[claim]]
+name = "BestPeresEventuallyPeriodicDecay"
+status = "conditional"
+aliases = ["Best Peres eventually periodic decay"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Best Peres eventually periodic decay |"
+window_lines = 0
+
+[[claim]]
+name = "UniformBlockMismatchDecay"
+status = "conditional"
+aliases = ["Uniform block mismatch decay"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Uniform block mismatch decay |"
+window_lines = 0

@@ -17,6 +17,9 @@ EXPECTED = {
     "SAdicDual.swap23_arImage", "SAdicDual.swap23_blocks",
     "SAdicDual.swap23_expand", "SAdicDual.descent_append",
     "SAdicDual.relabel_dot", "SAdicDual.relabel_slab", "SAdicDual.relabel_cube",
+    "SAdicDual.swap23_eq", "SAdicDual.relabel_sum", "SAdicDual.relabel_replace",
+    "SAdicDual.relabel_arCoord", "SAdicDual.relabel_dualStep",
+    "SAdicDual.descend_windows", "SAdicDual.descend_relabel", "SAdicDual.relabel_nextRow",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

@@ -338,6 +338,8 @@ two, three and eight windows. At each cut it uses the actual lower
 length row, not a unit row. Nonpartitions are rejected. Lean checks
 the nested selected-height interval, additive coordinate identity,
 literal concatenation locator, elementary image relabeling, block
-exchange, dot/slab/cube invariance and fold composition. These
+exchange, dot/slab/cube invariance, literal elementary dual-step
+equivariance, length-row equivariance, and composed descent under
+relabeling and window concatenation. These
 are component correspondence lemmas; the source-bound native
 implementation and full spectral implication remain outside Lean.

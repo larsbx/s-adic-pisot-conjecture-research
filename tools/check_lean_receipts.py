@@ -4,6 +4,25 @@ import sys
 from pathlib import Path
 
 EXPECTED = {
+    "SAdicCarrier.selected_ordinal",
+    "SAdicCarrier.occurrence_complete",
+    "SAdicCarrier.occurrence_sound",
+    "SAdicCarrier.prefix_budget",
+    "SAdicCarrier.coordinate_interval",
+    "SAdicCarrier.four_decrease",
+    "SAdicCarrier.five_decrease",
+    "SAdicCarrier.absorb",
+    "SAdicCarrier.eventually_absorbed",
+    "SAdicCarrier.origin_prefix",
+    "SAdicCarrier.rank_or_origin",
+    "SAdicCarrier.bounded_rank_capture",
+    "SAdicCarrier.elementary_common_final",
+    "SAdicCarrier.expanded_common_final",
+    "SAdicCarrier.selected_edge",
+    "SAdicCarrier.segment_strict",
+    "SAdicCarrier.zero_persists",
+    "SAdicCarrier.erosion_capture",
+
     "SAdic.cell_retention", "SAdic.partition_retention", "SAdic.valid_of_length",
     "SAdic.schedule_retention", "SAdic.uniform_retention", "SAdic.ar_retention",
     "SAdic.parikh_append", "SAdic.dot_add", "SAdic.witness_aligned",

@@ -637,3 +637,21 @@ aliases = ["AR5 permutation geometric finiteness"]
 path = "CLAIMS.md"
 anchor = "| AR5 permutation geometric finiteness |"
 window_lines = 0
+
+[[claim]]
+name = "ARUnboundedWindowOriginCover"
+status = "proved"
+aliases = ["AR unbounded-window origin cover"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR unbounded-window origin cover |"
+window_lines = 0
+
+[[claim]]
+name = "ARUnboundedWindowSpectrum"
+status = "conditional"
+aliases = ["AR unbounded-window spectral implication"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR unbounded-window spectral implication |"
+window_lines = 0

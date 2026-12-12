@@ -102,5 +102,6 @@ jobs:
           cd proof
           lean --version
           lean SAdicUniform.lean | tee /tmp/sadic-lean-receipts.txt
+          lean SAdicDual.lean | tee -a /tmp/sadic-lean-receipts.txt
       - name: Transitive axiom receipts
         run: python3 tools/check_lean_receipts.py /tmp/sadic-lean-receipts.txt

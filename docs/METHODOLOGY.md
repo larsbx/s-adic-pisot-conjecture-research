@@ -185,6 +185,20 @@ The first Lean proof plane covers the literal run obstruction, finite
 Parikh witness alignment and variable/constant mass products; full literal
 cell/source coverage, geometric coincidence and general convergence remain.
 
+### Higher-dimensional dual continuation
+
+The [dual variable-window bridge](ar4-variable-dual-coincidence-2026-12-11.md)
+reduces BST19 7.9(4) at a selected balanced PRICE tail to a complete
+integer slab cube and uniquely selected literal face ancestors.
+The exact four-dimensional 0123/0132 cone calculation supplies
+C=12 at every block boundary. The initial (0123)^8 prefix captures
+a radius-38 cube of 1,172,674 faces at one ancestor, giving geometric
+coincidence and the BST19 spectrum conclusion for recurrent directives
+over those two block substitutions with that initial prefix. This
+is not a deduction from the primal mismatch estimate alone. Extend
+the captured prefix/domain and certify deterministic selected-height
+coverage in further higher-dimensional directive presentations.
+
 ## 6. Roadmap (2026-10-20)
 
 Open fronts, cheapest first. Each states its deliverable and what blocks it.

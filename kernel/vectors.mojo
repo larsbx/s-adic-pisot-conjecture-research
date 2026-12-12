@@ -2,6 +2,7 @@
 the Python oracle. One line per fact, `shift|kind|word|value`, words as
 digit strings; any disagreement fails closed."""
 
+from sadic.ar_mass import mass_certificate, permutation_capture, carrier_certificate, signed_carrier
 from sadic.ar4_dual import balance_certificate as ar4_balance, capture_certificate as ar4_capture, capture_prefix
 from sadic.ar_block_coincidence import certificate, length_ratio, offset_candidates
 from sadic.balance import image_balance
@@ -112,6 +113,16 @@ def emit_periodic(shift: DirectiveShift) raises:
 
 
 def main() raises:
+    for d in range(2,7):
+        var r = mass_certificate(d)
+        print("ar-mass|cone|" + String(d) + "|" + String(r.theta_num) + "/" + String(r.theta_den) + "," + String(r.digit_num) + "/" + String(r.digit_den) + "," + String(r.operator_cases) + "," + String(r.prefix_cases) + "," + String(r.balance))
+    var perm = permutation_capture([0,1,2,3,3,2,1,0,2,0,1,3,1,3,0,2,0,1,2,3,3,2,1,0,2,0,1,3,1,3,0,2,0,1,2,3],[88,-302,-119,537],1)
+    print("ar-mass|capture|012332102013130201233210201313020123|" + String(perm.radius) + "," + String(perm.faces) + "," + String(perm.failures))
+    var car = carrier_certificate()
+    print("ar-mass|carrier|radius10|" + String(car.states) + "," + String(car.orbits) + "," + String(car.edges) + "," + joined(car.strict_counts))
+    for d in range(4,6):
+        var sk = signed_carrier(d)
+        print("ar-mass|signed-carrier|" + String(d) + "|" + String(sk.states) + "," + String(sk.orbits) + "," + String(sk.edges) + "," + joined(sk.strict_counts))
     var ar4b = ar4_balance()
     print("ar4-dual|balance||" + String(ar4b.theta_num) + "/" + String(ar4b.theta_den) + "," + String(ar4b.digit_num) + "/" + String(ar4b.digit_den) + "," + String(ar4b.operator_cases) + "," + String(ar4b.prefix_cases))
     var ar4c = ar4_capture()

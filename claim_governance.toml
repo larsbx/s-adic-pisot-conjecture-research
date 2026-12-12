@@ -574,3 +574,66 @@ aliases = ["AR4 geometric coincidence"]
 path = "CLAIMS.md"
 anchor = "| AR4 geometric coincidence |"
 window_lines = 0
+
+[[claim]]
+name = "ARCompleteWindowBalance"
+status = "proved"
+aliases = ["AR complete window balance"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR complete window balance |"
+window_lines = 0
+
+[[claim]]
+name = "ARPermutationMassCertificate"
+status = "finite-domain"
+aliases = ["AR permutation mass certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR permutation mass certificate |"
+window_lines = 0
+
+[[claim]]
+name = "AR4PermutationCylinderCertificate"
+status = "finite-domain"
+aliases = ["AR4 permutation cylinder certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 permutation cylinder certificate |"
+window_lines = 0
+
+[[claim]]
+name = "AR4PermutationCarrierCertificate"
+status = "finite-domain"
+aliases = ["AR4 permutation carrier certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 permutation carrier certificate |"
+window_lines = 0
+
+[[claim]]
+name = "AR45SignedCarrierCertificate"
+status = "finite-domain"
+aliases = ["AR45 signed carrier certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR45 signed carrier certificate |"
+window_lines = 0
+
+[[claim]]
+name = "AR4PermutationGeometricFiniteness"
+status = "conditional"
+aliases = ["AR4 permutation geometric finiteness"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR4 permutation geometric finiteness |"
+window_lines = 0
+
+[[claim]]
+name = "AR5PermutationGeometricFiniteness"
+status = "conditional"
+aliases = ["AR5 permutation geometric finiteness"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| AR5 permutation geometric finiteness |"
+window_lines = 0

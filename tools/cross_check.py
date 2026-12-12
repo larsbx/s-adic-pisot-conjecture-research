@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reference"))
 
+from sadic_reference.ar_mass import mass_certificate, permutation_capture, carrier_certificate, signed_carrier  # noqa: E402
 from sadic_reference.ar4_dual import balance_certificate as ar4_balance, capture_certificate as ar4_capture, capture_prefix  # noqa: E402
 from sadic_reference.ar_block_coincidence import certificate, length_ratio, offset_candidates  # noqa: E402
 from sadic_reference.periodic import brun_full_classes, brun_unordered, is_pip, periodic_verdict, periodic_words  # noqa: E402
@@ -79,7 +80,19 @@ def battery() -> list[str]:
     ratio = length_ratio()
     t,d,o,p = ar4_balance()
     f,g = ar4_capture()
-    out = [f"ar4-dual|balance||{t.numerator}/{t.denominator},{d.numerator}/{d.denominator},{o},{p}", f"ar4-dual|capture||{f},{g}"]
+    out = []
+    for dim in range(2,7):
+        th,di,op,pr,C = mass_certificate(dim)
+        out.append(f"ar-mass|cone|{dim}|{th.numerator}/{th.denominator},{di.numerator}/{di.denominator},{op},{pr},{C}")
+    w = "012332102013130201233210201313020123"
+    R,F,G = permutation_capture(tuple(map(int,w)),(88,-302,-119,537),1)
+    out.append(f"ar-mass|capture|{w}|{R},{F},{G}")
+    s,o,e,rows = carrier_certificate()
+    out.append("ar-mass|carrier|radius10|" + ",".join(map(str,(s,o,e,*rows))))
+    for d in (4,5):
+        ss,oo,ee,rr = signed_carrier(d)
+        out.append(f"ar-mass|signed-carrier|{d}|" + ",".join(map(str,(ss,oo,ee,*rr))))
+    out += [f"ar4-dual|balance||{t.numerator}/{t.denominator},{d.numerator}/{d.denominator},{o},{p}", f"ar4-dual|capture||{f},{g}"]
     for w, center, target in (("AAAAAAAB", (-430,563,-603,291), 2), ("ABABABABA", (217,506,494,-2028), 0)):
         _, f, g = capture_prefix(w, center, target)
         out.append(f"ar4-dual|prefix|{w}|{f},{g}")

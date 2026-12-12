@@ -1,7 +1,7 @@
 """Complete finite cone certificate; exact half-open dual capture."""
 from std.testing import assert_equal, assert_true, assert_raises
 from mojo_smoke.claims import require_claim, require_contract
-from sadic.ar4_dual import balance_certificate, capture_certificate, ar_length_rows, radius_bound, ar_ancestor, capture_cube
+from sadic.ar4_dual import balance_certificate, capture_certificate, ar_length_rows, radius_bound, ar_ancestor, capture_cube, capture_prefix
 
 def main() raises:
     var b = balance_certificate()
@@ -35,6 +35,14 @@ def main() raises:
         _ = ar_ancestor(4,List[Int](),invalid,0)
     with assert_raises():
         _ = capture_cube(4,word,origin,38,1,100,100)
+    var mixed = capture_prefix([0,0,0,0,0,0,0,1], [-430,563,-603,291], 2)
+    assert_equal(mixed.faces,1085412)
+    assert_equal(mixed.failures,0)
+    var variable = capture_prefix([0,1,0,1,0,1,0,1,0], [217,506,494,-2028], 0)
+    assert_equal(variable.faces,1085387)
+    assert_equal(variable.failures,0)
+    with assert_raises():
+        _ = capture_prefix([0,2], origin, 0)
     require_claim("AR4ProjectedConeCertificate")
     require_claim("AR4DualCubeCertificate")
     require_contract("AR4GeometricCoincidence")

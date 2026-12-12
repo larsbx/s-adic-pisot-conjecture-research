@@ -15,7 +15,7 @@ on four letters. Define the two actual composite substitutions
     B = alpha_0 alpha_1 alpha_3 alpha_2.
 
 For every **recurrent** infinite sequence of the two substitutions A,B
-whose initial eight symbols are A, the associated S-adic shift has
+the associated S-adic shift has
 pure discrete spectrum and its Rauzy subtiles form the tiling in
 BST19 Theorem 3.1. The block sequence may be nonperiodic (for example
 start with A^8 and then concatenate every finite binary block word
@@ -24,8 +24,8 @@ not as a stationary composite or as merely interchangeable time
 groupings of the same word.
 
 The two inputs are an exact uniform tail balance bound C=12 for all
-A/B orders, and a common-ancestor certificate for every one of
-1,172,674 actual dual faces in one integer cube at the prefix A^8.
+A/B orders, and the complete eight-block prefix catalogue in §8. The original A^8
+certificate is retained as a regression.
 This proof uses the geometric condition itself, not an inference
 from low mismatches in swap words.
 
@@ -266,7 +266,7 @@ every block boundary imply the complete assumptions of BST19
 Theorem 3.1 and, by its Lemma 5.9, PRICE. Use level n=8 of that
 block directive (the same actual matrix/words as the 32
 elementary steps). Its tail is C-balanced by §4. The complete
-cube certificate of §5 and the rational projection enclosure
+cube certificate selected from §8 and the rational projection enclosure
 of §3 then give precisely BST19 Proposition 7.9(4); consequently
 the collection C_1 is a tiling, the geometric coincidence
 condition holds, and Theorem 3.1(6) supplies pure discrete
@@ -281,9 +281,8 @@ and published BST19/Avila–Delecroix results, not a new general
 spectral theorem or an a.e. result applied to every sequence.
 Full priority/novelty review remains separate.
 
-Remaining: certify dual ancestor coalescence for other prefixes
-or variable-window presentations instead of the initial A^8
-restriction; translate primal swap mismatch to the necessary
+Remaining: extend selected-height coverage beyond the two-block family;
+translate primal swap mismatch to the necessary
 selected-height coverage, or use an independent dual attack;
 extend uniform balance cone certificates and complete dual
 coverage beyond this two-block family. The general every-sequence
@@ -300,3 +299,45 @@ frequency cone, geometric projection inequalities and application
 of BST19/Avila–Delecroix are written mathematics and source-gated
 imports. The Lean axiom audit does not credit an end-to-end
 formal spectral theorem.
+
+## 8. Removal of the initial A^8 restriction
+
+The catalogue `tests/data/ar4-prefix8-candidates.txt` has one witness
+for each of the 128 eight-block words starting with A. Candidate
+generation uses exact elementary descent (with deterministic exploratory
+sampling to reject unsuitable centers early); candidate acceptance
+requires complete enumeration, not that sampling. The separate
+direct-composite C++ replay verifies every catalogue entry and its
+labelled count, using bounded 128-bit integer arithmetic. The canonical
+Mojo regression `kernel/tests/test_ar4_prefix8.mojo` is the acceptance
+gate for this extension, alongside the original independent Python
+oracle and cross-language test cases. No claim promotion is warranted
+until the new canonical regression passes.
+
+The transposition of letters 2 and 3 sends A to B and B to A.
+It commutes with right AR literal images and permutes the rows and
+columns of the incidence matrix, the weighted height pairing, the slab
+labels, and the cube coordinates. The minimum and maximum lengths
+and hence the sufficient radius are invariant. A captured cube maps
+to the captured cube with permuted center and target label. Thus
+each certified A-starting word covers its B-starting complement.
+The complete catalogue covers all 256 prefixes of eight blocks.
+
+For any recurrent A/B directive, apply the balance argument in §4
+to the tail at level 8 and select the catalogue certificate for its
+actual eight-block prefix (relabel if necessary). The remaining
+hypotheses and application of the source-gated spectral result are
+exactly those in §6. This gives the written implication for every
+recurrent A/B directive, conditional on acceptance of the finite
+catalogue. It is not a general S-adic Pisot proof and not a Lean
+formalization of the spectral imported theorem.
+
+The weighted-window Python oracle also checks a complete small cube
+for partitions of the mixed elementary word 01230132 into one,
+two, three and eight windows. At each cut it uses the actual lower
+length row, not a unit row. Nonpartitions are rejected. Lean checks
+the nested selected-height interval, additive coordinate identity,
+literal concatenation locator, elementary image relabeling, block
+exchange, dot/slab/cube invariance and fold composition. These
+are component correspondence lemmas; the source-bound native
+implementation and full spectral implication remain outside Lean.

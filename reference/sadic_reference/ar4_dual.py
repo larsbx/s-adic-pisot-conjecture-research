@@ -118,3 +118,64 @@ def capture_certificate():
         if direct_ancestor(4,word,y,j)!=((0,0,0,0),1):
             failures+=1
     return faces,failures
+
+@lru_cache(maxsize=32)
+def capture_prefix(blocks, center, target, *, grid_cap=1000000, face_cap=2000000):
+    """Complete sufficient-radius cube for a literal A/B prefix.
+
+    Return (radius, labelled faces, failures). Budget exhaustion is an error,
+    never a negative certificate. A candidate center is not a proof.
+    """
+    if (not blocks or any(b not in "AB" for b in blocks)
+            or len(center) != 4 or not 0 <= target < 4
+            or grid_cap <= 0 or face_cap <= 0):
+        raise ValueError("invalid prefix certificate request")
+    word = tuple(a for b in blocks for a in BLOCKS[b == "B"])
+    row = ar_prefix_data(4, word)[1][-1]
+    if not 0 <= _dot(row, center) < max(row):
+        raise ValueError("center must be a face start")
+    radius = radius_bound(row, 12)
+    if (2*radius+1)**3 > grid_cap:
+        raise ValueError("grid cap exceeded; inconclusive")
+    faces = failures = 0
+    for y, j in _slab_faces(row, center, radius):
+        faces += 1
+        if faces > face_cap:
+            raise ValueError("face cap exceeded; inconclusive")
+        if direct_ancestor(4, word, y, j) != ((0,0,0,0), target):
+            failures += 1
+    if not faces:
+        raise ValueError("empty cube")
+    return radius, faces, failures
+
+
+def partition_ancestor(d, word, y, j, cuts):
+    """Weighted literal window descent, for any strict partition of word."""
+    if (not cuts or cuts[0] != 0 or cuts[-1] != len(word)
+            or any(a >= b for a,b in zip(cuts,cuts[1:]))):
+        raise ValueError("invalid window partition")
+    global_rows = ar_prefix_data(d,word)[1]
+    if len(y) != d or not 0 <= j < d:
+        raise ValueError("invalid face")
+    if not 0 <= _dot(global_rows[-1],y) < global_rows[-1][j]:
+        raise ValueError("outside upper slab")
+    for start,end in reversed(tuple(zip(cuts,cuts[1:]))):
+        local = word[start:end]
+        cs = ar_prefix_data(d,local)[0]
+        u = global_rows[start]
+        rows = tuple(tuple(_dot(u,col) for col in m) for m in cs)
+        h = _dot(rows[-1],y)
+        if not 0 <= h < rows[-1][j]:
+            raise ValueError("outside window slab")
+        p = [0]*d
+        for k in range(len(local)-1,-1,-1):
+            s = local[k]
+            if j != s and h >= rows[k][j]:
+                h -= rows[k][j]
+                for i,v in enumerate(cs[k][j]):
+                    p[i] += v
+                j = s
+        y = tuple(sum(col[i]*v for col,v in zip(cs[-1],y))-p[i] for i in range(d))
+        if not 0 <= h < u[j] or _dot(u,y) != h:
+            raise ValueError("window descent violated lower slab")
+    return y,j

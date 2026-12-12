@@ -12,6 +12,11 @@ EXPECTED = {
     "SAdicDual.half_open_exists", "SAdicDual.locate_of_prefix",
     "SAdicDual.unique_ordinal", "SAdicDual.locate_total",
     "SAdicDual.ancestor_in_slab", "SAdicDual.cube_radius_numerator",
+    "SAdicDual.nested_prefix_interval", "SAdicDual.composite_coordinate",
+    "SAdicDual.locate_append_suffix", "SAdicDual.swap23_involutive",
+    "SAdicDual.swap23_arImage", "SAdicDual.swap23_blocks",
+    "SAdicDual.swap23_expand", "SAdicDual.descent_append",
+    "SAdicDual.relabel_dot", "SAdicDual.relabel_slab", "SAdicDual.relabel_cube",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

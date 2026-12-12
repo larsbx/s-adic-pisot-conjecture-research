@@ -11,7 +11,7 @@ and [`finite-math-kernels`](https://github.com/larsbx/finite-math-kernels).
 
 The [general variable-window transfer and Lean proof plane](docs/general-sadic-coincidence-2026-12-11.md) separate the valid weighted coincidence criterion from the binary Sturmian obstruction to a universal fixed depth.
 
-The [four-letter dual variable-window proof](docs/ar4-variable-dual-coincidence-2026-12-11.md) gives a complete finite-to-geometric criterion and a recurrent nonstationary 0123/0132 subfamily with an exact initial-prefix dual capture, Rauzy tiling and pure discrete spectrum under its stated scope.
+The [four-letter dual variable-window proof](docs/ar4-variable-dual-coincidence-2026-12-11.md) gives a complete finite-to-geometric criterion and all recurrent 0123/0132 block directives with exact eight-block prefix dual captures, Rauzy tiling and pure discrete spectrum under its stated scope.
 
 Start with [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md). It gives the general
 method for attacking a generalization from an existing programme (phases G0–G7

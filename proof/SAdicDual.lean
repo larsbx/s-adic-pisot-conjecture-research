@@ -89,3 +89,125 @@ end SAdicDual
 #print axioms SAdicDual.locate_total
 #print axioms SAdicDual.ancestor_in_slab
 #print axioms SAdicDual.cube_radius_numerator
+
+namespace SAdicDual
+
+/-- Two nested literal occurrence intervals give the interval of their
+expanded composite prefix. The hypotheses refer to the same selected height. -/
+theorem nested_prefix_interval (h outer inner width : Int)
+    (hlower : inner ≤ h - outer)
+    (hupper : h - outer < inner + width) :
+    outer + inner ≤ h ∧ h < outer + inner + width ∧
+      h - (outer + inner) = (h - outer) - inner := by omega
+
+/-- Coordinatewise composition, given the actual linear image of the
+selected outer prefix. This is the additive coordinate identity, not
+a proof that an arbitrary proposed prefix is literal. -/
+theorem composite_coordinate (imageY imagePrefix innerPrefix lowerX : Int)
+    (h : lowerX = imageY - imagePrefix) :
+    lowerX - innerPrefix = imageY - (imagePrefix + innerPrefix) := by omega
+
+end SAdicDual
+
+#print axioms SAdicDual.nested_prefix_interval
+#print axioms SAdicDual.composite_coordinate
+
+namespace SAdicDual
+
+/-- Literal window concatenation: a selection in the suffix is shifted
+by exactly the number of preceding children, with the weighted height
+reduced by their total length. -/
+theorem locate_append_suffix (pre tail : List Nat) (h r : Nat)
+    (hr : locate tail r = some h) :
+    locate (pre ++ tail) (pre.sum + r) = some (pre.length + h) := by
+  induction pre with
+  | nil => simpa using hr
+  | cons a pre ih =>
+    simp only [List.cons_append, List.sum_cons, List.length_cons]
+    have hn : ¬ a + pre.sum + r < a := by omega
+    have he : a + pre.sum + r - a = pre.sum + r := by omega
+    simp only [locate, if_neg hn, he, ih, Option.map_some]; congr 1; omega
+
+end SAdicDual
+
+#print axioms SAdicDual.locate_append_suffix
+
+namespace SAdicDual
+
+def swap23 (i : Fin 4) : Fin 4 :=
+  if i = 2 then 3 else if i = 3 then 2 else i
+
+theorem swap23_involutive : ∀ i : Fin 4, swap23 (swap23 i) = i := by decide
+
+/-- Right AR elementary literal image. -/
+def arImage (s j : Fin 4) : List (Fin 4) :=
+  if j = s then [j] else [j,s]
+
+theorem swap23_arImage :
+    ∀ s j : Fin 4, (arImage s j).map swap23 =
+      arImage (swap23 s) (swap23 j) := by decide
+
+theorem swap23_blocks :
+    ([0,1,2,3] : List (Fin 4)).map swap23 = [0,1,3,2] ∧
+    ([0,1,3,2] : List (Fin 4)).map swap23 = [0,1,2,3] := by decide
+
+/-- Finite ordered word relabeling, using the literal elementary image. -/
+theorem swap23_expand (s : Fin 4) (w : List (Fin 4)) :
+    (w.flatMap (arImage s)).map swap23 =
+      (w.map swap23).flatMap (arImage (swap23 s)) := by
+  induction w with
+  | nil => rfl
+  | cons a w ih =>
+    simp [List.flatMap_cons, swap23_arImage, ih]
+
+/-- Window grouping does not change an ordered deterministic descent. -/
+theorem descent_append {F L : Type} (step : F → L → F)
+    (face : F) (upper lower : List L) :
+    (upper ++ lower).foldl step face =
+      lower.foldl step (upper.foldl step face) := by
+  exact List.foldl_append
+
+end SAdicDual
+
+#print axioms SAdicDual.swap23_involutive
+#print axioms SAdicDual.swap23_arImage
+#print axioms SAdicDual.swap23_blocks
+#print axioms SAdicDual.swap23_expand
+#print axioms SAdicDual.descent_append
+
+namespace SAdicDual
+
+def relabel (v : Fin 4 → Int) (i : Fin 4) : Int := v (swap23 i)
+
+def dot4 (u v : Fin 4 → Int) : Int :=
+  u 0 * v 0 + u 1 * v 1 + u 2 * v 2 + u 3 * v 3
+
+theorem relabel_dot (u v : Fin 4 → Int) :
+    dot4 (relabel u) (relabel v) = dot4 u v := by
+  have h0 : swap23 0 = 0 := by decide
+  have h1 : swap23 1 = 1 := by decide
+  have h2 : swap23 2 = 3 := by decide
+  have h3 : swap23 3 = 2 := by decide
+  simp only [dot4, relabel, h0, h1, h2, h3]
+  omega
+
+theorem relabel_slab (u v : Fin 4 → Int) (j : Fin 4) :
+    (0 ≤ dot4 (relabel u) (relabel v) ∧
+      dot4 (relabel u) (relabel v) < relabel u (swap23 j)) ↔
+    (0 ≤ dot4 u v ∧ dot4 u v < u j) := by
+  simp [relabel_dot, relabel, swap23_involutive j]
+
+theorem relabel_cube (x c : Fin 4 → Int) (R : Int) :
+    (∀ j, -R ≤ relabel x j - relabel c j ∧ relabel x j - relabel c j ≤ R) ↔
+    (∀ j, -R ≤ x j - c j ∧ x j - c j ≤ R) := by
+  constructor
+  · intro h j
+    simpa [relabel, swap23_involutive j] using h (swap23 j)
+  · intro h j
+    exact h (swap23 j)
+
+end SAdicDual
+
+#print axioms SAdicDual.relabel_dot
+#print axioms SAdicDual.relabel_slab
+#print axioms SAdicDual.relabel_cube

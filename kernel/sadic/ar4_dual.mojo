@@ -264,3 +264,19 @@ def capture_certificate() raises -> CaptureResult:
     var row = ar_length_rows(4,word)
     var center: List[Int] = [267,-361,657,-867]
     return capture_cube(4,word,center,radius_bound(row[32],12),1,1000000,2000000)
+
+def capture_prefix(blocks: List[Int], center: List[Int], target: Int,
+                   grid_cap: Int = 1000000, face_cap: Int = 2000000) raises -> CaptureResult:
+    """Sufficient-radius capture for a literal nonempty A/B block prefix."""
+    var word = List[Int]()
+    for b in blocks:
+        if b != 0 and b != 1:
+            raise Error("invalid A/B block")
+        word.append(0)
+        word.append(1)
+        word.append(2 if b == 0 else 3)
+        word.append(3 if b == 0 else 2)
+    if len(word) == 0:
+        raise Error("empty block prefix")
+    var rows = ar_length_rows(4,word)
+    return capture_cube(4,word,center,radius_bound(rows[len(word)],12),target,grid_cap,face_cap)

@@ -76,10 +76,7 @@ def polynomial_lines(f) -> list[str]:
     return out
 
 
-def battery() -> list[str]:
-    ratio = length_ratio()
-    t,d,o,p = ar4_balance()
-    f,g = ar4_capture()
+def ar_mass_vectors() -> list[str]:
     out = []
     for dim in range(2,7):
         th,di,op,pr,C = mass_certificate(dim)
@@ -87,12 +84,28 @@ def battery() -> list[str]:
     w = "012332102013130201233210201313020123"
     R,F,G = permutation_capture(tuple(map(int,w)),(88,-302,-119,537),1)
     out.append(f"ar-mass|capture|{w}|{R},{F},{G}")
-    s,o,e,rows = carrier_certificate()
-    out.append("ar-mass|carrier|radius10|" + ",".join(map(str,(s,o,e,*rows))))
-    for d in (4,5):
-        ss,oo,ee,rr = signed_carrier(d)
-        out.append(f"ar-mass|signed-carrier|{d}|" + ",".join(map(str,(ss,oo,ee,*rr))))
-    out += [f"ar4-dual|balance||{t.numerator}/{t.denominator},{d.numerator}/{d.denominator},{o},{p}", f"ar4-dual|capture||{f},{g}"]
+    states,orbits,edges,rows = carrier_certificate()
+    out.append("ar-mass|carrier|radius10|" + ",".join(map(str,(states,orbits,edges,*rows))))
+    for dim in (4,5):
+        ss,oo,ee,rr = signed_carrier(dim)
+        out.append(f"ar-mass|signed-carrier|{dim}|" + ",".join(map(str,(ss,oo,ee,*rr))))
+    return out
+
+
+def ar4_dual_vectors() -> list[str]:
+    # Keep the older cone receipt in its own scope. In particular neither
+    # its digit bound nor its operator count is an AR4/AR5 carrier statistic.
+    theta,digit,operators,prefixes = ar4_balance()
+    faces,failures = ar4_capture()
+    return [
+        f"ar4-dual|balance||{theta.numerator}/{theta.denominator},{digit.numerator}/{digit.denominator},{operators},{prefixes}",
+        f"ar4-dual|capture||{faces},{failures}",
+    ]
+
+
+def battery() -> list[str]:
+    ratio = length_ratio()
+    out = ar_mass_vectors() + ar4_dual_vectors()
     for w, center, target in (("AAAAAAAB", (-430,563,-603,291), 2), ("ABABABABA", (217,506,494,-2028), 0)):
         _, f, g = capture_prefix(w, center, target)
         out.append(f"ar4-dual|prefix|{w}|{f},{g}")

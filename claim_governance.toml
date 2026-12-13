@@ -655,3 +655,12 @@ aliases = ["AR unbounded-window spectral implication"]
 path = "CLAIMS.md"
 anchor = "| AR unbounded-window spectral implication |"
 window_lines = 0
+
+[[claim]]
+name = "BrunBlockRadiusCertificate"
+status = "proved"
+aliases = ["Brun block radius certificate"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Brun block radius certificate |"
+window_lines = 0

@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reference"))
 
+from sadic_reference.brun_block import certificate as brun_block_certificate, window_certificate as brun_window_certificate
 from sadic_reference.ar_mass import mass_certificate, permutation_capture, carrier_certificate, signed_carrier  # noqa: E402
 from sadic_reference.ar4_dual import balance_certificate as ar4_balance, capture_certificate as ar4_capture, capture_prefix  # noqa: E402
 from sadic_reference.ar_block_coincidence import certificate, length_ratio, offset_candidates  # noqa: E402
@@ -105,7 +106,7 @@ def ar4_dual_vectors() -> list[str]:
 
 def battery() -> list[str]:
     ratio = length_ratio()
-    out = ar_mass_vectors() + ar4_dual_vectors()
+    out = [f"brun-block|radius|{k}|" + ",".join(map(str,brun_block_certificate(k))) for k in (1,2,3)] + ["brun-block|window||" + ",".join(map(str,brun_window_certificate()))] + ar_mass_vectors() + ar4_dual_vectors()
     for w, center, target in (("AAAAAAAB", (-430,563,-603,291), 2), ("ABABABABA", (217,506,494,-2028), 0)):
         _, f, g = capture_prefix(w, center, target)
         out.append(f"ar4-dual|prefix|{w}|{f},{g}")

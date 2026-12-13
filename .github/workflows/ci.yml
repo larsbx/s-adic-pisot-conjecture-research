@@ -104,7 +104,11 @@ jobs:
           lean SAdicUniform.lean | tee /tmp/sadic-lean-receipts.txt
           lean -o SAdicDual.olean SAdicDual.lean | tee -a /tmp/sadic-lean-receipts.txt
           lean -o SAdicMass.olean SAdicMass.lean | tee -a /tmp/sadic-lean-receipts.txt
-          LEAN_PATH=. lean SAdicCarrier.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean -o SAdicCarrier.olean SAdicCarrier.lean | tee -a /tmp/sadic-lean-receipts.txt
           lean SAdicARRank.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean -o SAdicQuotient.olean SAdicQuotient.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean SAdicQuotientRelabel.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean -o SAdicQuotientRank.olean SAdicQuotientRank.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean --run SAdicQuotientReplay.lean 4
       - name: Transitive axiom receipts
         run: python3 tools/check_lean_receipts.py /tmp/sadic-lean-receipts.txt

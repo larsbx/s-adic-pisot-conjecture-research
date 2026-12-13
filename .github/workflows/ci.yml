@@ -105,5 +105,6 @@ jobs:
           lean -o SAdicDual.olean SAdicDual.lean | tee -a /tmp/sadic-lean-receipts.txt
           lean -o SAdicMass.olean SAdicMass.lean | tee -a /tmp/sadic-lean-receipts.txt
           LEAN_PATH=. lean SAdicCarrier.lean | tee -a /tmp/sadic-lean-receipts.txt
+          lean SAdicARRank.lean | tee -a /tmp/sadic-lean-receipts.txt
       - name: Transitive axiom receipts
         run: python3 tools/check_lean_receipts.py /tmp/sadic-lean-receipts.txt

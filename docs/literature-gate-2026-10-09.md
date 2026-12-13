@@ -293,3 +293,19 @@ explicit four-coordinate Selmer application. §12 remains provisional and
 is not evidence for exhaustive novelty or priority. The finite properizing
 witness is independently pinned and cross-checked; it is not by itself a
 proof of the almost-everywhere conclusion.
+
+## 12. Right-AR origin cover: all-dimension source recheck (2026-12-12)
+
+Primary sources re-read on the date above; statuses: **verified**.
+
+| Source | Statement and hypothesis boundary |
+|---|---|
+| [BST19 (2.3), §2.11, Prop. 7.10 and Remark 7.11](https://www.numdam.org/article/AIF_2019__69_3_1347_0.pdf), pp. 1360, 1394–1395 | The dual face is the inverse incidence action on a base coordinate plus the literal prefix column. Geometric finiteness requires origin-union coverage of each fixed centered discrete-plane ball at all sufficiently late prefix depths. For unimodular directives with PRICE, this and negative strong coincidence suffice for tiling. A common ancestor label is not required for the origin union. |
+| BST19 Lemma 5.9 and Theorem 3.1, pp. 1378 and 1362–1363 | Primitivity, algebraic irreducibility and initial-prefix returns with one uniform balance constant at their end tails give PRICE. For unimodular directives under the theorem's assumptions, tiling yields measurable toral conjugacy and pure discrete spectrum. |
+| BST19 Prop. 9.2 and §3.2, pp. 1402 and 1364 | Prop. 9.2 establishes geometric finiteness for three-letter AR when all letters occur infinitely; §3.2 records unbalanced and weakly mixing AR examples. No claim of new literature priority is made for the integer rank. |
+| [Avila–Delecroix, Theorem 1](https://arxiv.org/pdf/1506.03692) | For a product of fully subtractive matrices in arbitrary fixed finite dimension, primitivity is equivalent to every index appearing; primitive products have the Pisot property. Transposition and reversed product order give the right-AR incidence convention. The elementary determinant-one and integer factor arguments derive algebraic irreducibility for sufficiently long complete products. |
+
+These source checks maintain the distinction between BST19 Theorem 3.1
+and Conjecture 3.5 (the latter assumes balancedness of the base language
+and recurrence rather than one uniform constant at selected end tails).
+The new origin-cover proof does not establish the missing balance upgrade.

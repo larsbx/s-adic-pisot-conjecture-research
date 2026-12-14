@@ -2,6 +2,7 @@
 the Python oracle. One line per fact, `shift|kind|word|value`, words as
 digit strings; any disagreement fails closed."""
 
+from sadic.brun_spectral import spectral_certificate as brun_spectral_certificate
 from sadic.brun_block import brun_block_certificate, brun_window_certificate
 from sadic.ar_mass import mass_certificate, permutation_capture, carrier_certificate, signed_carrier
 from sadic.ar4_dual import balance_certificate as ar4_balance, capture_certificate as ar4_capture, capture_prefix
@@ -117,6 +118,7 @@ def main() raises:
     for k in range(1,4):
         print("brun-block|radius|" + String(k) + "|" + joined(brun_block_certificate(k)))
     print("brun-block|window||" + joined(brun_window_certificate()))
+    print("brun-block|spectral||" + joined(brun_spectral_certificate()))
     for d in range(2,7):
         var r = mass_certificate(d)
         print("ar-mass|cone|" + String(d) + "|" + String(r.theta_num) + "/" + String(r.theta_den) + "," + String(r.digit_num) + "/" + String(r.digit_den) + "," + String(r.operator_cases) + "," + String(r.prefix_cases) + "," + String(r.balance))

@@ -110,6 +110,7 @@ jobs:
           for chunk in SAdicBrunSmall{0..8}; do
             LEAN_PATH=. lean -o "$chunk.olean" "$chunk.lean" | tee -a /tmp/sadic-lean-receipts.txt
           done
-          LEAN_PATH=. lean SAdicBrunBlock.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean -o SAdicBrunBlock.olean SAdicBrunBlock.lean | tee -a /tmp/sadic-lean-receipts.txt
+          LEAN_PATH=. lean SAdicBrunSpectral.lean | tee -a /tmp/sadic-lean-receipts.txt
       - name: Transitive axiom receipts
         run: python3 tools/check_lean_receipts.py /tmp/sadic-lean-receipts.txt

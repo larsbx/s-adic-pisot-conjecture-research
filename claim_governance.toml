@@ -664,3 +664,12 @@ aliases = ["Brun block radius certificate"]
 path = "CLAIMS.md"
 anchor = "| Brun block radius certificate |"
 window_lines = 0
+
+[[claim]]
+name = "BrunWindowSpectralClosure"
+status = "proved"
+aliases = ["Brun certified-window symbolic spectrum"]
+[[claim.surfaces]]
+path = "CLAIMS.md"
+anchor = "| Brun certified-window symbolic spectrum |"
+window_lines = 0

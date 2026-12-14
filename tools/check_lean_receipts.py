@@ -4,6 +4,25 @@ import sys
 from pathlib import Path
 
 EXPECTED = {
+    "BrunSpectral.column_positive",
+    "BrunSpectral.columns_literal",
+    "BrunSpectral.common_initial",
+    "BrunSpectral.digit0",
+    "BrunSpectral.digit1",
+    "BrunSpectral.digit2",
+    "BrunSpectral.finite_literal_window_capture",
+    "BrunSpectral.finite_window_capture",
+    "BrunSpectral.gap_fragment_bound",
+    "BrunSpectral.geometric_series_constant",
+    "BrunSpectral.irreducibility_window_cutoff",
+    "BrunSpectral.literal_digit_bound",
+    "BrunSpectral.mass_subadditive",
+    "BrunSpectral.projected_window",
+    "BrunSpectral.swap_bound",
+    "BrunSpectral.window_digit_bound",
+
+
+
     "BrunBlock.actual_large_drop",
     "BrunBlock.actual_literal",
     "BrunBlock.admissible_mixed",
